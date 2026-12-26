@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "errandbench"
+dynamic = ["version"]
+description = "Does your personal agent follow through? A small, replayable benchmark for errands that run over days and weeks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+bedrock = ["boto3>=1.35"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+errandbench = "errandbench.cli:main"
+
+[tool.setuptools]
+packages = ["errandbench"]
+
+[tool.setuptools.dynamic]
+version = { attr = "errandbench.__version__" }
+
+[tool.ruff]
+line-length = 125
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "E731", "E741", "B023", "B904"]
